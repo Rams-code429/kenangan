@@ -111,7 +111,7 @@ const PESAN = 'Halaman berikutnya kita isi bareng ya';
 // Lagu: taruh file mp3 di folder yang sama, namain lagu.mp3. Kalau gak ada, bunyi musik bawaan.
 const LAGU = 'lagu (2).mp4';
 const FOTO = [
- { file: 'foto3.jpeg', teks: 'kita kelulusan SMP' },
+  { file: 'foto3.jpeg', teks: 'kita kelulusan SMP' },
   { file: 'foto2.jpeg', teks: 'ultah kamuu' },
   { file: 'foto1.jpeg', teks: 'lucuu sii' },
   { file: 'foto4.jpeg', teks: 'didatengin dong' },
@@ -123,7 +123,6 @@ const FOTO = [
   { file: 'foto10.jpeg', teks: 'Berdua aja' },
   { file: 'foto11.jpeg', teks: 'senyum favoritku' },
   { file: 'foto12.jpeg', teks: 'gemess dehh' },
-];
 /* ========== BAWAH INI GAK USAH DIUBAH ========== */
 </script>
 <script>
@@ -136,7 +135,7 @@ const pages=[];
 for(let i=0;i<TOTAL;i++){
  const p=document.createElement('div'),end=i==0||i==13;p.className='page'+(end?' cover':'');
  p.dataset.density=end?'hard':'soft';
- p.innerHTML='<div class="in">'+(i==0?'<b>'+JUDUL+'</b><i>💙</i><p class="nama">'+NAMA+'</p><small>Tarik ujungnya buat buka</small>':i==13?'<b>Bersambung…</b><i>🫶</i><p class="nama">'+PESAN+'</p>':`<div class="head">✦ cerita kita ✦</div><div class="pic">📷</div><div class="cap"></div><small>${i} dari 12</small>`)+'</div><i class="k k1">❄️</i><i class="k k2">🦋</i><i class="k k3">🐚</i><i class="k k4">💙</i>';
+ p.innerHTML='<div class="in">'+(i==0?'<b>'+JUDUL+'</b><i>💙</i><p class="nama">'+NAMA+'</p><small>Ketuk hatinya buat buka</small>':i==13?'<b>Bersambung…</b><i>🫶</i><p class="nama">'+PESAN+'</p>':`<div class="head">✦ cerita kita ✦</div><div class="pic">📷</div><div class="cap"></div><small>${i} dari 12</small>`)+'</div><i class="k k1">❄️</i><i class="k k2">🦋</i><i class="k k3">🐚</i><i class="k k4">💙</i>';
  if(!end){const f=FOTO[i-1],pic=p.querySelector('.pic'),img=new Image();
   p.querySelector('.cap').textContent=f.teks;
   img.onload=()=>{pic.textContent='';pic.style.backgroundImage='url("'+f.file+'")';};img.src=f.file;}
@@ -144,6 +143,9 @@ for(let i=0;i<TOTAL;i++){
 }
 const flip=new St.PageFlip(flipEl,{width:W,height:H,size:'fixed',showCover:true,usePortrait:true,flippingTime:1100,maxShadowOpacity:.6,mobileScrollSupport:false});
 flip.loadFromHTML(pages);
+const heart=pages[0].querySelector('.in i');heart.style.cursor='pointer';
+['mousedown','touchstart'].forEach(t=>heart.addEventListener(t,e=>e.stopPropagation()));
+heart.addEventListener('click',e=>{e.stopPropagation();flip.flipNext();});
 function rustle(){
  if(!sound)return;
  try{ac=ac||new AudioContext();ac.resume();
@@ -177,9 +179,12 @@ function synth(){clearInterval(timer);ac=ac||new AudioContext();ac.resume();
   o.connect(g).connect(ac.destination);o.start(t);o.stop(t+1.2);},380);}
 function music(on){playing=on;$('music').textContent=on?'⏸ Stop lagu':'🎵 Putar lagu';
  if(!on){song.pause();clearInterval(timer);return;}
- if(useSynth)synth();else song.play().catch(()=>{if(useSynth)synth();});}
+ if(useSynth)synth();else song.play().catch(e=>{if(useSynth||e.name==='NotSupportedError'){useSynth=true;synth();}else music(false);});}
 $('music').onclick=()=>music(!playing);
-book.addEventListener('pointerdown',()=>{if(!playing)music(true);},{once:true,capture:true});
+let started=false;
+function autoStart(e){if(started||e.target.closest('#music,#snd'))return;started=true;music(true);}
+['pointerup','touchend','click'].forEach(t=>addEventListener(t,autoStart,true));
+$('music').addEventListener('click',()=>started=true);
 </script>
 </body>
 </html>
