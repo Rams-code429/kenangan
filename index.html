@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Album Kenangan Kita</title>
-<meta name="claude:search" content="Album foto berbentuk buku untuk pasangan dengan 20 halaman. Halaman bisa dibalik dengan animasi dan suara kertas, foto dan tulisan bisa diisi sendiri.">
+<meta name="claude:search" content="Album foto berbentuk buku untuk pasangan dengan 12 halaman. Halaman bisa dibalik dengan animasi dan suara kertas, foto dan tulisan bisa diisi sendiri.">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#3a1c46;--ink:#ffe9f0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
@@ -80,6 +80,15 @@ h1::after{left:calc(100% - 8px);clip-path:polygon(0 0,100% 0,60% 50%,100% 100%,0
 @keyframes sway{from{rotate:-5deg}to{rotate:5deg}}
 .mark{position:absolute;top:calc(100% - 4px);right:18%;width:22px;height:70px;z-index:-1;transform-origin:top;background:linear-gradient(90deg,#b88a2c,#ffe7a0 45%,#d4a83e);clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);animation:sway 2.8s ease-in-out infinite alternate}
 @media(prefers-reduced-motion:reduce){#book,.rb,.mark{animation:none}}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle,#fff 1px,transparent 2px) 0 0/97px 113px,radial-gradient(circle,#bfe3ff 1.5px,transparent 2.5px) 40px 60px/151px 137px;animation:twinkle 2.5s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.15}to{opacity:.7}}
+i.bg:nth-of-type(3n){display:none}
+.cover b{background:linear-gradient(100deg,#e9c46a 35%,#fffbe6 50%,#e9c46a 65%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;animation:shine 3s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+.nama{font:600 30px/1.2 Caveat,cursive;margin:0 8px 8px}
+.page .pic{transition:filter .4s}
+.page:hover .pic{filter:brightness(1.07) saturate(1.15)}
+@media(prefers-reduced-motion:reduce){body::before,.cover b{animation:none}}
 </style>
 </head>
 <body>
@@ -94,13 +103,15 @@ h1::after{left:calc(100% - 8px);clip-path:polygon(0 0,100% 0,60% 50%,100% 100%,0
 <script>
 /* ========== EDIT DI SINI AJA ==========
    1. Taruh foto satu folder sama file ini.
-   2. Namain foto1.jpg sampai foto20.jpg (atau ganti nama di bawah, huruf besar/kecil harus sama).
+   2. Namain foto1.jpg sampai foto12.jpg (atau ganti nama di bawah, huruf besar/kecil harus sama).
    3. Ganti tulisan di antara tanda petik '...'. Jangan hapus petik dan komanya. */
 const JUDUL = 'Buku Kenangan';
+const NAMA = 'Aku & Kamu';
+const PESAN = 'Halaman berikutnya kita isi bareng ya';
 // Lagu: taruh file mp3 di folder yang sama, namain lagu.mp3. Kalau gak ada, bunyi musik bawaan.
 const LAGU = 'lagu.mp3';
 const FOTO = [
-  { file: 'foto3.jpeg', teks: 'kita kelulusan SMP' },
+ { file: 'foto3.jpeg', teks: 'kita kelulusan SMP' },
   { file: 'foto2.jpeg', teks: 'ultah kamuu' },
   { file: 'foto1.jpeg', teks: 'lucuu sii' },
   { file: 'foto4.jpeg', teks: 'didatengin dong' },
@@ -112,21 +123,20 @@ const FOTO = [
   { file: 'foto10.jpeg', teks: 'Berdua aja' },
   { file: 'foto11.jpeg', teks: 'senyum favoritku' },
   { file: 'foto12.jpeg', teks: 'gemess dehh' },
- 
 ];
 /* ========== BAWAH INI GAK USAH DIUBAH ========== */
 </script>
 <script>
-const $=id=>document.getElementById(id),book=$('book'),TOTAL=22;
+const $=id=>document.getElementById(id),book=$('book'),TOTAL=14;
 let cur=0,sound=true,ac;
 const W=Math.round(Math.max(Math.min(innerWidth*.84,440,(innerHeight-230)/1.4),Math.min(innerWidth*.84,300))),H=Math.round(W*1.4);
 book.style.width=W+'px';book.style.height=H+'px';
 const flipEl=document.createElement('div');book.append(flipEl);
 const pages=[];
 for(let i=0;i<TOTAL;i++){
- const p=document.createElement('div'),end=i==0||i==21;p.className='page'+(end?' cover':'');
+ const p=document.createElement('div'),end=i==0||i==13;p.className='page'+(end?' cover':'');
  p.dataset.density=end?'hard':'soft';
- p.innerHTML='<div class="in">'+(i==0?'<b>'+JUDUL+'</b><i>💙</i><p>Tarik ujungnya buat buka</p>':i==21?'<b>Bersambung…</b><i>🫶</i><p>Halaman berikutnya kita isi bareng ya</p>':`<div class="head">✦ cerita kita ✦</div><div class="pic">📷</div><div class="cap"></div><small>${i} dari 20</small>`)+'</div><i class="k k1">❄️</i><i class="k k2">🦋</i><i class="k k3">🐚</i><i class="k k4">💙</i>';
+ p.innerHTML='<div class="in">'+(i==0?'<b>'+JUDUL+'</b><i>💙</i><p class="nama">'+NAMA+'</p><small>Tarik ujungnya buat buka</small>':i==13?'<b>Bersambung…</b><i>🫶</i><p class="nama">'+PESAN+'</p>':`<div class="head">✦ cerita kita ✦</div><div class="pic">📷</div><div class="cap"></div><small>${i} dari 12</small>`)+'</div><i class="k k1">❄️</i><i class="k k2">🦋</i><i class="k k3">🐚</i><i class="k k4">💙</i>';
  if(!end){const f=FOTO[i-1],pic=p.querySelector('.pic'),img=new Image();
   p.querySelector('.cap').textContent=f.teks;
   img.onload=()=>{pic.textContent='';pic.style.backgroundImage='url("'+f.file+'")';};img.src=f.file;}
@@ -146,8 +156,8 @@ function rustle(){
 function burst(n){for(let i=0;i<n;i++){const s=document.createElement('span');s.className='fx';
  s.textContent=['💙','✨','🫧','🦋','❄️'][i%5];s.style.cssText=`left:${Math.random()*95}vw;font-size:${14+Math.random()*20}px;animation-duration:${3+Math.random()*4}s`;
  document.body.append(s);s.onanimationend=()=>s.remove();}}
-function show(){$('num').textContent=cur==0?' Sampul ':cur==21?' Tamat ':` ${cur}/20 `;}
-flip.on('flip',e=>{cur=e.data;show();burst(cur==21?30:5);});
+function show(){$('num').textContent=cur==0?' Sampul ':cur==13?' Tamat ':` ${cur}/12 `;}
+flip.on('flip',e=>{cur=e.data;show();burst(cur==13?30:5);});
 flip.on('changeState',e=>{if(e.data=='flipping')rustle();});
 $('next').onclick=()=>flip.flipNext();$('prev').onclick=()=>flip.flipPrev();
 $('snd').onclick=e=>{sound=!sound;e.target.textContent=sound?'🔊 Suara':'🔇 Senyap'};
