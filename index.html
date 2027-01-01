@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Album Kenangan Kita</title>
+<meta name="claude:search" content="Album foto berbentuk buku untuk pasangan dengan 20 halaman. Halaman bisa dibalik dengan animasi dan suara kertas, foto dan tulisan bisa diisi sendiri.">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#3a1c46;--ink:#ffe9f0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% 35%,#7a3470,var(--bg) 70%) fixed;color:var(--ink);font:16px Fredoka,system-ui,sans-serif;text-align:center;overflow-x:hidden;min-height:100vh}
+h1{font:600 42px Caveat,cursive;margin:16px 0}
+#book{position:relative;width:min(84vw,350px);aspect-ratio:5/7;margin:0 auto;perspective:1600px;touch-action:pan-y}
+.page{position:absolute;inset:0;transform-origin:left;transition:transform .9s cubic-bezier(.4,.1,.2,1);backface-visibility:hidden;background:linear-gradient(90deg,#e8d5c4,#fffaf2 9%);color:#3b1f3f;border-radius:4px 14px 14px 4px;box-shadow:4px 6px 18px #0007;padding:18px 16px 14px 22px;display:flex;flex-direction:column;cursor:pointer}
+.page.turned{transform:rotateY(-160deg)}
+.page.turned{visibility:hidden;transition:transform .9s,visibility 0s .9s}
+.cover{background:linear-gradient(135deg,#ff5c8a,#b0245c);color:#fff;justify-content:center;border:8px double #ffd23f}
+.cover b{font:600 52px/1 Caveat,cursive}
+.cover i:not(.k){font-size:64px;font-style:normal;animation:beat 1.2s infinite}
+.pic{flex:1;min-height:0;border:8px solid #fff;box-shadow:0 3px 10px #0004;background:#ffdce6 center/cover;display:grid;place-items:center;rotate:-2deg;position:relative;font-size:48px}
+.page:nth-child(odd) .pic{rotate:2deg}
+.pic::before{content:"";position:absolute;top:-18px;width:90px;height:22px;background:#ffd23fcc;rotate:-4deg}
+.cap{font:600 23px/1.1 Caveat,cursive;margin:14px 0 4px;min-height:52px;cursor:text;outline-offset:3px}
+small{opacity:.6}
+button,label{font:600 15px Fredoka,sans-serif;background:#ffd23f;color:#3b1f3f;border:0;border-radius:99px;padding:11px 16px;margin:4px;cursor:pointer;display:inline-block}
+nav{margin:18px 0 24px}
+.fx{position:fixed;bottom:-40px;pointer-events:none;animation:up linear forwards;z-index:99}
+@keyframes up{to{transform:translateY(-115vh) rotate(360deg);opacity:0}}
+@keyframes beat{50%{scale:1.2}}
+@media(prefers-reduced-motion:reduce){.page{transition:none}.fx{display:none}.cover i{animation:none}}
+:root{--bg:#06183a;--ink:#e6f4ff}
+body{background:radial-gradient(circle at 50% 35%,#2f78c4,var(--bg) 70%) fixed}
+.page{background:linear-gradient(90deg,#b9d8f2,#f3faff 9%);color:#0d2c5e}
+.page.cover{background:linear-gradient(135deg,#3f9be8,#12397a);color:#fff;border:8px double #bfe3ff}
+.pic{background-color:#d4ecff}
+.pic::before{background:#7cc4f5cc}
+button,label{background:#a9dcff;color:#0d2c5e}
+.page::after{content:"";position:absolute;inset:7px 7px 7px 12px;border:2px dashed #4a9fe0;border-radius:10px;pointer-events:none}
+.k{position:absolute;font-style:normal;font-size:22px;z-index:2;pointer-events:none}
+.k1{top:1px;left:10px}.k2{top:1px;right:1px}.k3{bottom:1px;left:10px}.k4{bottom:1px;right:1px}
+#book::before,#book::after{content:"🦋\A❄️\A💙\A🫧\A⭐\A💙\A🦋";white-space:pre;position:absolute;top:0;bottom:0;font-size:18px;line-height:2.8;pointer-events:none}
+#book::before{right:100%;margin-right:4px}
+#book::after{left:100%;margin-left:4px}
+#book{width:min(76vw,350px)}
+html,body{min-height:100%}
+body{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:100vh;overflow-x:hidden;padding-bottom:40px}
+.bg{position:fixed;z-index:-1;font-style:normal;pointer-events:none;opacity:.75;animation:bob 4s ease-in-out infinite alternate}
+@keyframes bob{to{translate:0 -18px;rotate:14deg}}
+body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:110px;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='110'%3E%3Cpath d='M0 45Q50 10 100 45T200 45V110H0Z' fill='%235aaef0' fill-opacity='.35'/%3E%3Cpath d='M0 75Q50 105 100 75T200 75V110H0Z' fill='%23a9dcff' fill-opacity='.45'/%3E%3C/svg%3E") repeat-x bottom;animation:wave 8s linear infinite}
+@keyframes wave{to{background-position:200px bottom}}
+@media(prefers-reduced-motion:reduce){.bg,body::after{animation:none}}
+.page{transition:transform .8s cubic-bezier(.25,.8,.25,1),opacity .4s;will-change:transform,opacity;user-select:none;-webkit-user-select:none}
+.cap{user-select:text;-webkit-user-select:text}
+.page.turned{transform:rotateY(-120deg);opacity:0;visibility:hidden;transition:transform .8s cubic-bezier(.25,.8,.25,1),opacity .4s .35s,visibility 0s .8s}
+@media(prefers-reduced-motion:reduce){.page,.page.turned{transition:none}}
+.page,.page.turned{transition:none;cursor:grab}
+.in{height:100%;display:flex;flex-direction:column}
+.cover .in{justify-content:center}
+.page.cover{background:linear-gradient(90deg,#0004 0,#0004 14px,#fff3 16px,#0003 20px,transparent 24px),repeating-linear-gradient(45deg,#ffffff08 0 2px,transparent 2px 5px),linear-gradient(135deg,#1d4f91,#08204a);border:0;border-radius:4px 12px 12px 4px;color:#f5d98b;padding:26px 24px 26px 38px;box-shadow:inset -3px 0 0 #dbe9f5,inset -5px 0 0 #7d99b8,inset -7px 0 0 #dbe9f5}
+.page.cover::after{inset:16px 18px 16px 32px;border:5px double #e9c46a;border-radius:6px}
+.page.cover::before{content:"";position:absolute;inset:10px 12px 10px 26px;background:linear-gradient(135deg,#e9c46a 26px,transparent 0),linear-gradient(225deg,#e9c46a 26px,transparent 0),linear-gradient(315deg,#e9c46a 26px,transparent 0),linear-gradient(45deg,#e9c46a 26px,transparent 0)}
+.page.cover .k{display:none}
+.cover b{font-size:46px;text-shadow:0 2px 0 #000a;padding:0 10px}
+.cover i:not(.k){width:108px;height:108px;margin:22px auto;display:grid;place-items:center;border:4px double #e9c46a;border-radius:50%;background:#0b2a5c;font-size:50px}
+.page:not(.cover){background:linear-gradient(90deg,#0d2c5e33,transparent 12%),repeating-linear-gradient(0deg,transparent 0 23px,#4a9fe022 23px 24px),#f7fbff;box-shadow:inset 0 0 30px #5a8cc455}
+.head{font:600 20px Caveat,cursive;color:#2d6cb5;margin-bottom:18px}
+.page .pic{border-width:8px 8px 26px;border-radius:2px;box-shadow:0 8px 16px #0d2c5e55;background-color:#d4ecff}
+.pic::after{content:"🎀";position:absolute;right:-12px;bottom:-30px;font-size:30px}
+.cap{margin-top:20px;border-bottom:2px dashed #4a9fe0}
+small{font:600 18px Caveat,cursive}
+#book{border-radius:4px 12px 12px 4px;box-shadow:5px 5px 0 #dbe9f5,7px 7px 0 #7d99b8,10px 10px 0 #08204a,22px 32px 40px #0009;animation:tilt 7s ease-in-out infinite alternate}
+#book:active,#book:focus-within{animation-play-state:paused}
+@keyframes tilt{from{transform:perspective(1100px) rotateY(-9deg) rotateX(4deg) translateY(0)}to{transform:perspective(1100px) rotateY(7deg) rotateX(-2deg) translateY(-10px)}}
+h1{position:relative;background:linear-gradient(#4aa3ee,#1f62b0);padding:4px 26px;margin:14px 0 24px;font-size:36px;border-block:3px double #f5d98b;filter:drop-shadow(0 6px 6px #0007)}
+h1::before,h1::after{content:"";position:absolute;top:10px;width:30px;height:100%;background:#174c8c;z-index:-1}
+h1::before{right:calc(100% - 8px);clip-path:polygon(0 0,100% 0,100% 100%,0 100%,40% 50%)}
+h1::after{left:calc(100% - 8px);clip-path:polygon(0 0,100% 0,60% 50%,100% 100%,0 100%)}
+.rb{position:fixed;top:-8px;width:18px;z-index:-1;transform-origin:top;pointer-events:none;background:linear-gradient(90deg,#1f62b0,#8fd0ff 45%,#2f7fd0);clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 16px),0 100%);animation:sway 3.5s ease-in-out infinite alternate}
+@keyframes sway{from{rotate:-5deg}to{rotate:5deg}}
+.mark{position:absolute;top:calc(100% - 4px);right:18%;width:22px;height:70px;z-index:-1;transform-origin:top;background:linear-gradient(90deg,#b88a2c,#ffe7a0 45%,#d4a83e);clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);animation:sway 2.8s ease-in-out infinite alternate}
+@media(prefers-reduced-motion:reduce){#book,.rb,.mark{animation:none}}
+</style>
+</head>
+<body>
+<h1>Album Kenangan Kita</h1>
+<div id="book"></div>
+<nav>
+<button id="prev">Balik</button><span id="num"></span><button id="next">Lanjut</button><br>
+<button id="music">🎵 Putar lagu</button>
+<button id="snd">🔊 Suara</button>
+</nav>
+<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+<script>
+/* ========== EDIT DI SINI AJA ==========
+   1. Taruh foto satu folder sama file ini.
+   2. Namain foto1.jpg sampai foto20.jpg (atau ganti nama di bawah, huruf besar/kecil harus sama).
+   3. Ganti tulisan di antara tanda petik '...'. Jangan hapus petik dan komanya. */
+const JUDUL = 'Buku Kenangan';
+// Lagu: taruh file mp3 di folder yang sama, namain lagu.mp3. Kalau gak ada, bunyi musik bawaan.
+const LAGU = 'lagu.mp3';
+const FOTO = [
+  { file: 'foto1.jpeg', teks: 'Awal cerita kita' },
+  { file: 'foto2.jpeg', teks: 'Senyum favoritku' },
+  { file: 'foto3.jpeg', teks: 'Kencan pertama' },
+  { file: 'foto4.jpeg', teks: 'Makan bareng' },
+  { file: 'foto5.jpeg', teks: 'Muka bantal 😴' },
+  { file: 'foto6.jpeg', teks: 'Jalan sore' },
+  { file: 'foto7.jpeg', teks: 'Foto aib 🤭' },
+  { file: 'foto8.jpeg', teks: 'Hari paling seru' },
+  { file: 'foto9.jpeg', teks: 'Kamu lagi cemberut' },
+  { file: 'foto10.jpeg', teks: 'Berdua aja' },
+  { file: 'foto11.jpeg', teks: 'Ketawa sampai sakit perut' },
+  { file: 'foto12.jpeg', teks: 'Hujan-hujanan' },
+  { file: 'foto13.jpg', teks: 'Liburan kecil' },
+  { file: 'foto14.jpg', teks: 'Gaya sok cool' },
+  { file: 'foto15.jpg', teks: 'Kejutan manis' },
+  { file: 'foto16.jpg', teks: 'Ngambek tapi lucu' },
+  { file: 'foto17.jpg', teks: 'Teman curhatku' },
+  { file: 'foto18.jpg', teks: 'Momen random' },
+  { file: 'foto19.jpg', teks: 'Rumah ternyamanku' },
+  { file: 'foto20.jpg', teks: 'Sampai nanti, terus bareng' },
+];
+/* ========== BAWAH INI GAK USAH DIUBAH ========== */
+</script>
+<script>
+const $=id=>document.getElementById(id),book=$('book'),TOTAL=22;
+let cur=0,sound=true,ac;
+const W=Math.round(Math.max(Math.min(innerWidth*.84,440,(innerHeight-230)/1.4),Math.min(innerWidth*.84,300))),H=Math.round(W*1.4);
+book.style.width=W+'px';book.style.height=H+'px';
+const flipEl=document.createElement('div');book.append(flipEl);
+const pages=[];
+for(let i=0;i<TOTAL;i++){
+ const p=document.createElement('div'),end=i==0||i==21;p.className='page'+(end?' cover':'');
+ p.dataset.density=end?'hard':'soft';
+ p.innerHTML='<div class="in">'+(i==0?'<b>'+JUDUL+'</b><i>💙</i><p>Tarik ujungnya buat buka</p>':i==21?'<b>Bersambung…</b><i>🫶</i><p>Halaman berikutnya kita isi bareng ya</p>':`<div class="head">✦ cerita kita ✦</div><div class="pic">📷</div><div class="cap"></div><small>${i} dari 20</small>`)+'</div><i class="k k1">❄️</i><i class="k k2">🦋</i><i class="k k3">🐚</i><i class="k k4">💙</i>';
+ if(!end){const f=FOTO[i-1],pic=p.querySelector('.pic'),img=new Image();
+  p.querySelector('.cap').textContent=f.teks;
+  img.onload=()=>{pic.textContent='';pic.style.backgroundImage='url("'+f.file+'")';};img.src=f.file;}
+ flipEl.append(p);pages.push(p);
+}
+const flip=new St.PageFlip(flipEl,{width:W,height:H,size:'fixed',showCover:true,usePortrait:true,flippingTime:1100,maxShadowOpacity:.6,mobileScrollSupport:false});
+flip.loadFromHTML(pages);
+function rustle(){
+ if(!sound)return;
+ try{ac=ac||new AudioContext();ac.resume();
+ const len=ac.sampleRate*.45,b=ac.createBuffer(1,len,ac.sampleRate),d=b.getChannelData(0);
+ for(let i=0;i<len;i++){const t=i/len;d[i]=(Math.random()*2-1)*Math.sin(Math.PI*t)**2*(Math.random()<.02?1:.35)*(t>.85?2:1)}
+ const s=ac.createBufferSource(),f=ac.createBiquadFilter();s.buffer=b;f.type='bandpass';f.Q.value=.6;
+ f.frequency.setValueAtTime(1200,ac.currentTime);f.frequency.linearRampToValueAtTime(4500,ac.currentTime+.45);
+ s.connect(f).connect(ac.destination);s.start()}catch(e){}
+}
+function burst(n){for(let i=0;i<n;i++){const s=document.createElement('span');s.className='fx';
+ s.textContent=['💙','✨','🫧','🦋','❄️'][i%5];s.style.cssText=`left:${Math.random()*95}vw;font-size:${14+Math.random()*20}px;animation-duration:${3+Math.random()*4}s`;
+ document.body.append(s);s.onanimationend=()=>s.remove();}}
+function show(){$('num').textContent=cur==0?' Sampul ':cur==21?' Tamat ':` ${cur}/20 `;}
+flip.on('flip',e=>{cur=e.data;show();burst(cur==21?30:5);});
+flip.on('changeState',e=>{if(e.data=='flipping')rustle();});
+$('next').onclick=()=>flip.flipNext();$('prev').onclick=()=>flip.flipPrev();
+$('snd').onclick=e=>{sound=!sound;e.target.textContent=sound?'🔊 Suara':'🔇 Senyap'};
+const deco=['🦋','⭐','💙','🫧','❄️','🐚','✨','🐬','🌙','🐠'];
+for(let i=0;i<20;i++){const s=document.createElement('i');s.className='bg';s.textContent=deco[i%10];
+ s.style.cssText=`${i%2?'left':'right'}:${2+(i*7)%11}%;top:${3+Math.floor(i/2)*9.6}%;font-size:${18+(i*11)%18}px;animation-delay:-${i*.6}s`;document.body.append(s);}
+[[3,190],[10,120],[86,140],[93,210]].forEach(([l,h],i)=>{const r=document.createElement('div');r.className='rb';r.style.cssText=`left:${l}%;height:${h}px;animation-delay:-${i}s`;document.body.append(r);});
+const mark=document.createElement('div');mark.className='mark';book.append(mark);
+show();setInterval(()=>burst(1),900);
+const song=new Audio(LAGU);song.loop=true;song.volume=.6;
+let playing=false,timer,step=0,useSynth=false;
+song.onerror=()=>{useSynth=true;if(playing)synth();};
+const notes=[262,330,392,494,220,262,330,392,175,220,262,330,196,247,294,392];
+function synth(){clearInterval(timer);ac=ac||new AudioContext();ac.resume();
+ timer=setInterval(()=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;
+  o.type='triangle';o.frequency.value=notes[step++%16]*2;g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.001,t+1.2);
+  o.connect(g).connect(ac.destination);o.start(t);o.stop(t+1.2);},380);}
+function music(on){playing=on;$('music').textContent=on?'⏸ Stop lagu':'🎵 Putar lagu';
+ if(!on){song.pause();clearInterval(timer);return;}
+ if(useSynth)synth();else song.play().catch(()=>{if(useSynth)synth();});}
+$('music').onclick=()=>music(!playing);
+book.addEventListener('pointerdown',()=>{if(!playing)music(true);},{once:true,capture:true});
+</script>
+</body>
+</html>
